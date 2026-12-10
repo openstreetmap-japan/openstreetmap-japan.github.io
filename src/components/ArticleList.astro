@@ -4,7 +4,7 @@ import { articleThumbnail } from "../lib/article-thumbnail.mjs";
 
 type Props = { articles: CollectionEntry<"articles">[] };
 const { articles } = Astro.props;
-const images = await Promise.all(articles.map(({ data }) => articleThumbnail(data.url)));
+const images = await Promise.all(articles.map(async ({ data }) => data.thumbnail ?? (await articleThumbnail(data.url))));
 ---
 
 <ul class="space-y-4">

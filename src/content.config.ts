@@ -89,6 +89,7 @@ export const articles = defineCollection({
         author: z.string().optional(),
         site: z.string().optional(),
         category: z.string().optional(),
+        thumbnail: z.string().optional(),
         draft: z.boolean().optional().default(false),
     }),
 })

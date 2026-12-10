@@ -7,5 +7,6 @@ published_date: "2026-12-03"
 author: "北村由衣"
 site: "Qiita"
 category: "地図の編集"
+thumbnail: "/images/current/article-thumb-osm-data-cleansing.png"
 draft: false
 ---

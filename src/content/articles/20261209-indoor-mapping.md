@@ -7,5 +7,6 @@ published_date: "2026-12-09"
 author: "北村由衣"
 site: "Qiita"
 category: "地図の編集"
+thumbnail: "/images/current/article-thumb-indoor-mapping.png"
 draft: false
 ---

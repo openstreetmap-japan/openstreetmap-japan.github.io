@@ -80,6 +80,7 @@ const articles = (await getCollection("articles", ({ data }) => !data.draft)).ma
   date: new Date(`${data.added_date}T00:00:00+09:00`),
   dateLabel: data.added_date,
   hero_image: "/images/assets/article-thumbnail.svg",
+  thumbnail: data.thumbnail,
   body: data.summary,
 }));
 const items: FeedItem[] = [...events.filter((event) => event.expires! > now), ...pages.filter((page) => page.date.getTime() > 0), ...tools, ...articles]
@@ -88,7 +89,7 @@ const items: FeedItem[] = [...events.filter((event) => event.expires! > now), ..
   .filter((item, index) => index < 15 || item.kind === "event");
 await Promise.all(items.filter((item) => item.kind === "article" || item.kind === "tool").map(async (item) => {
   const fallback = item.kind === "tool" ? "/images/assets/tool-thumbnail.svg" : "/images/assets/article-thumbnail.svg";
-  item.hero_image = await articleThumbnail(item.href, fetch, fallback);
+  item.hero_image = item.thumbnail ?? (await articleThumbnail(item.href, fetch, fallback));
 }));
 const [featured, ...list] = items;
 const kindLabel = { event: "イベント", page: "お知らせ", tool: "ツール紹介", article: "記事紹介" };
