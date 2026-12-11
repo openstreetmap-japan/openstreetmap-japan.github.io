@@ -103,16 +103,16 @@ const absImage = /^https?:\/\//.test(image) ? image : new URL(image, siteUrl).to
       </div>
       <div class="site-navigation border-t border-gray-200">
         <nav class="mobile-primary-nav" aria-label="主要メニュー">
+          <a href="/notices/" aria-current={Astro.url.pathname.startsWith("/notices/") ? "page" : undefined}>お知らせ</a>
           <a href="/events/" aria-current={Astro.url.pathname.startsWith("/events/") ? "page" : undefined}>イベント</a>
           <a href="/articles/" aria-current={Astro.url.pathname.startsWith("/articles/") ? "page" : undefined}>記事紹介</a>
           <a href="/tools/" aria-current={Astro.url.pathname.startsWith("/tools/") ? "page" : undefined}>ツール紹介</a>
         </nav>
       <details open data-site-menu class="site-menu">
-        <summary class="site-menu-toggle cursor-pointer list-none items-center gap-3 px-4 text-sm font-bold text-gray-700 [&::-webkit-details-marker]:hidden">
+        <summary class="site-menu-toggle cursor-pointer list-none items-center gap-3 px-4 text-sm font-bold text-gray-700 [&::-webkit-details-marker]:hidden" aria-label="その他のメニュー">
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M4 6h16M4 12h16M4 18h16" />
           </svg>
-          <span>その他</span>
           <svg class="site-menu-chevron ml-auto h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m6 9 6 6 6-6" />
           </svg>
@@ -384,8 +384,8 @@ const absImage = /^https?:\/\//.test(image) ? image : new URL(image, siteUrl).to
     }
     .mobile-primary-nav {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      width: 75%;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      width: 88%;
     }
     .mobile-primary-nav a {
       display: flex;
@@ -407,7 +407,7 @@ const absImage = /^https?:\/\//.test(image) ? image : new URL(image, siteUrl).to
       position: absolute;
       top: 0;
       right: 0;
-      width: 25%;
+      width: 12%;
       min-height: 48px;
       padding: 0.5rem 0.25rem;
       justify-content: center;
