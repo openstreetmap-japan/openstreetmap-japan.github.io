@@ -3,10 +3,12 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getCollection } from "astro:content";
 
 function noticeCategory(title: string): string {
-  if (/Mappy Hour|(?:週刊|週間)OSMサマリー|月間OSMJサマリー|今月のOpenStreetMap Japan/i.test(title)) return "定期レポート";
-  if (/震災|地震|被災|災害|復興|sinsai\.info/i.test(title)) return "災害支援";
-  if (/State of the Map|\bSotM\b|マッピングパーティ|マッピング散策会/i.test(title)) return "イベント";
-  if (/サーバ.{0,8}(メンテナンス|アップグレード|切り替え|攻撃)|ウェブサイトを刷新|トップページの構成|ウェブサイトを更新/i.test(title)) return "サイト運営";
+  if (/Mappy Hour|(?:週刊|週間)OSMサマリー|月間OSMJサマリー|今月のOpenStreetMap Japan/i.test(title)) return "レポート";
+  if (/震災|地震|被災|災害|復興|sinsai\.info|台風.{0,6}被害/i.test(title)) return "災害支援";
+  if (/ライセンス|ODbL|CC BY|Creative Commons|入門|初心者|はじめて|初めて|ガイド|編集の仕方|紹介$|コミュニティを見つけよう|アカウント作成/i.test(title)) return "利用ガイド";
+  if (/タグ|インポート|Bing|航空写真|データソース|海岸線|自動改訂|ダウンロード|編集が衝突|データ編集|地図データ|Taginfo|HistOSM|OpenQueerMap|ubique|WISMOBI|Billboard/i.test(title)) return "データ・ツール";
+  if (/サーバ|ウェブサイト|トップページ|掲示板|フォーラム|メーリングリスト|talk-ja|tweet|IRC|Q＆Aサイト|情報集約サイト|OSMFJについて|企業賛助|OSMコミュニティ|翻訳者募集|News \d|OSM関連の情報/i.test(title)) return "サイト・コミュニティ運営";
+  if (/採用|連携|Welcome|Thanks|受賞|OpenStreetMap賞|インターナビ|鯖江市|Ulf Moller|New ?York ?Times|Happy birthday|NPO\/NGO/i.test(title)) return "ニュース";
   return "その他";
 }
 const notices = (await getCollection("pages", ({ data }) => !data.draft && !!data.legacy_node_id))
@@ -24,7 +26,12 @@ const notices = (await getCollection("pages", ({ data }) => !data.draft && !!dat
   .sort((a, b) => b.timestamp - a.timestamp || b.id.localeCompare(a.id, "ja", { numeric: true }));
 const categoryCounts = new Map<string, number>();
 for (const { category } of notices) categoryCounts.set(category, (categoryCounts.get(category) ?? 0) + 1);
-const categories = [...categoryCounts].sort(([a], [b]) => a === "その他" ? 1 : b === "その他" ? -1 : a.localeCompare(b, "ja"));
+const categoryOrder = ["レポート", "ニュース", "災害支援", "利用ガイド", "データ・ツール", "サイト・コミュニティ運営", "その他"];
+const categories = [...categoryCounts].sort(([a], [b]) => {
+  const ia = categoryOrder.indexOf(a);
+  const ib = categoryOrder.indexOf(b);
+  return (ia === -1 ? categoryOrder.length : ia) - (ib === -1 ? categoryOrder.length : ib) || a.localeCompare(b, "ja");
+});
 ---
 
 <SiteLayout title="お知らせ一覧 | OpenStreetMap Japan" description="OpenStreetMap Japanからのお知らせや活動紹介の一覧です。">
